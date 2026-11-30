@@ -48,7 +48,7 @@ export default function Shop() {
         </div>
       </section>
 
-      <section className="section shop-inquiry">
+      <section className="section shop-inquiry" id="anfrage">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow reveal">Produktanfrage</span>

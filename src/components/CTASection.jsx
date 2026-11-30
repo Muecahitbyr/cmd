@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useBookingModal } from '../context/BookingModalContext.jsx';
@@ -33,9 +34,14 @@ export default function CTASection() {
       <div className="container cta-inner reveal">
         <h2>Ihr Erfolg beginnt mit unserer Reinigung</h2>
         <p>Kontaktieren Sie uns für ein unverbindliches Angebot</p>
-        <button type="button" className="btn btn-primary" onClick={() => openBooking()}>
-          Jetzt Termin vereinbaren
-        </button>
+        <div className="cta-actions">
+          <button type="button" className="btn btn-primary" onClick={() => openBooking()}>
+            Jetzt Termin vereinbaren
+          </button>
+          <Link to="/shop#anfrage" className="btn btn-ghost-light">
+            Jetzt anfragen
+          </Link>
+        </div>
       </div>
     </section>
   );
