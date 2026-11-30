@@ -63,14 +63,14 @@
 .video-hero-button {
   opacity: 0;
   transform: translateY(24px);
-  margin-top: 300px;
+  margin-top: 420px;
   font-size: 1rem;
   padding: 16px 34px;
 }
 
 @media (max-width: 640px) {
   .video-hero-button {
-    margin-top: 260px;
+    margin-top: 380px;
   }
 }
 
