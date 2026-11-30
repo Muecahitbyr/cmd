@@ -127,7 +127,7 @@ export default function VideoHero() {
       <div className="video-hero-content container">
         <span className="video-hero-eyebrow eyebrow">CMD Industrielle Reinigung</span>
         <h2 className="video-hero-title">Echte Einsätze. Echte Ergebnisse.</h2>
-        <Link to="/shop#anfrage" className="btn btn-ghost-light video-hero-button">
+        <Link to="/shop#anfrage" className="btn btn-primary video-hero-button">
           Jetzt anfragen
         </Link>
       </div>
