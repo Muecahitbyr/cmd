@@ -7,6 +7,7 @@ import Shop from './pages/Shop.jsx';
 import Impressum from './pages/Impressum.jsx';
 import Datenschutz from './pages/Datenschutz.jsx';
 import BookingModal from './components/BookingModal.jsx';
+import CookieConsent from './components/CookieConsent.jsx';
 import { BookingModalProvider } from './context/BookingModalContext.jsx';
 import { initSmoothScroll, getLenis } from './lib/smoothScroll.js';
 
@@ -49,6 +50,7 @@ export default function App() {
       </Routes>
       <Footer />
       <BookingModal />
+      <CookieConsent />
     </BookingModalProvider>
   );
 }

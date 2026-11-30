@@ -23,6 +23,7 @@
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
+  overflow-anchor: none;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   padding-bottom: 10px;

@@ -77,6 +77,13 @@ export default function Footer() {
         <div className="footer-legal">
           <Link to="/impressum">Impressum</Link>
           <Link to="/datenschutz">Datenschutz</Link>
+          <button
+            type="button"
+            className="footer-cookie-link"
+            onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+          >
+            Cookie-Einstellungen
+          </button>
         </div>
       </div>
     </footer>
