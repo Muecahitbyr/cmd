@@ -39,6 +39,7 @@
   text-align: center;
   gap: 20px;
   padding: 0 24px;
+  transform: translateY(-140px);
 }
 
 .video-hero-eyebrow {
@@ -61,23 +62,11 @@
 }
 
 .video-hero-button {
-  position: absolute;
-  left: 0;
-  right: 0;
-  margin-inline: auto;
-  width: fit-content;
-  top: calc(50% + 230px);
-  z-index: 1;
+  margin-top: 12px;
   opacity: 0;
   transform: translateY(24px);
   font-size: 1rem;
   padding: 16px 34px;
-}
-
-@media (max-width: 640px) {
-  .video-hero-button {
-    top: calc(50% + 190px);
-  }
 }
 
 .video-hero-cue {
