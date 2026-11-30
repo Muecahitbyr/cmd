@@ -7,6 +7,8 @@ export default function InquiryForm() {
   const [fields, setFields] = useState(EMPTY);
   const [selected, setSelected] = useState([]);
   const [sent, setSent] = useState(false);
+  const [sentVia, setSentVia] = useState('server');
+  const [sending, setSending] = useState(false);
 
   const update = (key) => (e) => setFields((f) => ({ ...f, [key]: e.target.value }));
 
@@ -14,25 +16,40 @@ export default function InquiryForm() {
     setSelected((s) => (s.includes(name) ? s.filter((p) => p !== name) : [...s, name]));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSending(true);
 
-    const lines = [
-      `Name: ${fields.firstName} ${fields.lastName}`,
-      `E-Mail: ${fields.email}`,
-      fields.phone && `Telefon: ${fields.phone}`,
-      fields.company && `Firma: ${fields.company}`,
-      selected.length > 0 && `Interessiert an: ${selected.join(', ')}`,
-      '',
-      fields.message,
-    ].filter(Boolean);
+    try {
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, products: selected }),
+      });
+      if (!res.ok) throw new Error('Request failed');
+      setSentVia('server');
+      setSent(true);
+    } catch {
+      const lines = [
+        `Name: ${fields.firstName} ${fields.lastName}`,
+        `E-Mail: ${fields.email}`,
+        fields.phone && `Telefon: ${fields.phone}`,
+        fields.company && `Firma: ${fields.company}`,
+        selected.length > 0 && `Interessiert an: ${selected.join(', ')}`,
+        '',
+        fields.message,
+      ].filter(Boolean);
 
-    const mailHref = `${CONTACT.mailHref.split('?')[0]}?subject=${encodeURIComponent(
-      'Produktanfrage',
-    )}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const mailHref = `${CONTACT.mailHref.split('?')[0]}?subject=${encodeURIComponent(
+        'Produktanfrage',
+      )}&body=${encodeURIComponent(lines.join('\n'))}`;
 
-    window.location.href = mailHref;
-    setSent(true);
+      window.location.href = mailHref;
+      setSentVia('mailto');
+      setSent(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -81,11 +98,17 @@ export default function InquiryForm() {
         <textarea rows="4" value={fields.message} onChange={update('message')} />
       </label>
 
-      <button type="submit" className="btn btn-primary">
-        Anfrage senden
+      <button type="submit" className="btn btn-primary" disabled={sending}>
+        {sending ? 'Wird gesendet…' : 'Anfrage senden'}
       </button>
 
-      {sent && <p className="inquiry-note">Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage.</p>}
+      {sent && (
+        <p className="inquiry-note">
+          {sentVia === 'server'
+            ? 'Ihre Anfrage wurde erfolgreich an uns gesendet.'
+            : 'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage.'}
+        </p>
+      )}
     </form>
   );
 }
