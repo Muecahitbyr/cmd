@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { img } from '../lib/images.js';
@@ -72,6 +73,7 @@ export default function VideoHero() {
         .to('.video-hero-clip', { scale: 1, duration: 2.4 }, '<')
         .to('.video-hero-eyebrow', { opacity: 1, y: 0, duration: 0.8 }, '-=1.6')
         .to('.video-hero-title', { opacity: 1, y: 0, duration: 1 }, '-=0.55')
+        .to('.video-hero-button', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
         .to('.video-hero-cue', { opacity: 1, duration: 0.8 }, '-=0.4');
 
       gsap.to(sectionRef.current, {
@@ -125,6 +127,9 @@ export default function VideoHero() {
       <div className="video-hero-content container">
         <span className="video-hero-eyebrow eyebrow">CMD Industrielle Reinigung</span>
         <h2 className="video-hero-title">Echte Einsätze. Echte Ergebnisse.</h2>
+        <Link to="/shop#anfrage" className="btn btn-ghost-light video-hero-button">
+          Jetzt anfragen
+        </Link>
       </div>
 
       <button

@@ -60,6 +60,12 @@
   max-width: 720px;
 }
 
+.video-hero-button {
+  opacity: 0;
+  transform: translateY(24px);
+  margin-top: 6px;
+}
+
 .video-hero-cue {
   z-index: 1;
 }
