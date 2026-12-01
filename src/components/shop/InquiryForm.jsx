@@ -58,72 +58,72 @@ export default function InquiryForm() {
     }
   };
 
-  if (sent) {
-    return (
-      <div className="inquiry-form inquiry-success">
-        <i className="ri-checkbox-circle-fill" />
-        <h4>{sentVia === 'server' ? 'Anfrage erfolgreich gesendet' : 'Anfrage bereit zum Versand'}</h4>
-        <p>
-          {sentVia === 'server'
-            ? 'Ihre Anfrage wurde direkt an uns übermittelt. Wir melden uns zeitnah mit einem individuellen Angebot.'
-            : `Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage an ${CONTACT.email}.`}
-        </p>
-        <button type="button" className="btn btn-primary" onClick={() => setSent(false)}>
-          Neue Anfrage stellen
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form className="inquiry-form reveal" onSubmit={handleSubmit}>
-      <div className="inquiry-grid">
-        <label>
-          Vorname
-          <input type="text" required value={fields.firstName} onChange={update('firstName')} />
-        </label>
-        <label>
-          Nachname
-          <input type="text" required value={fields.lastName} onChange={update('lastName')} />
-        </label>
-        <label>
-          E-Mail
-          <input type="email" required value={fields.email} onChange={update('email')} />
-        </label>
-        <label>
-          Telefon
-          <input type="tel" inputMode="tel" value={fields.phone} onChange={updatePhone} />
-        </label>
-        <label className="inquiry-full">
-          Firma
-          <input type="text" value={fields.company} onChange={update('company')} />
-        </label>
-      </div>
-
-      <div className="inquiry-products">
-        <span className="inquiry-label">Interessiert an</span>
-        <div className="inquiry-checkboxes">
-          {PRODUCTS.map((p) => (
-            <label key={p.slug} className="inquiry-checkbox">
-              <input
-                type="checkbox"
-                checked={selected.includes(p.name)}
-                onChange={() => toggleProduct(p.name)}
-              />
-              {p.name}
-            </label>
-          ))}
+    <div className="inquiry-form reveal">
+      {sent ? (
+        <div className="inquiry-success">
+          <i className="ri-checkbox-circle-fill" />
+          <h4>{sentVia === 'server' ? 'Anfrage erfolgreich gesendet' : 'Anfrage bereit zum Versand'}</h4>
+          <p>
+            {sentVia === 'server'
+              ? 'Ihre Anfrage wurde direkt an uns übermittelt. Wir melden uns zeitnah mit einem individuellen Angebot.'
+              : `Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage an ${CONTACT.email}.`}
+          </p>
+          <button type="button" className="btn btn-primary" onClick={() => setSent(false)}>
+            Neue Anfrage stellen
+          </button>
         </div>
-      </div>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <div className="inquiry-grid">
+            <label>
+              Vorname
+              <input type="text" required value={fields.firstName} onChange={update('firstName')} />
+            </label>
+            <label>
+              Nachname
+              <input type="text" required value={fields.lastName} onChange={update('lastName')} />
+            </label>
+            <label>
+              E-Mail
+              <input type="email" required value={fields.email} onChange={update('email')} />
+            </label>
+            <label>
+              Telefon
+              <input type="tel" inputMode="tel" value={fields.phone} onChange={updatePhone} />
+            </label>
+            <label className="inquiry-full">
+              Firma
+              <input type="text" value={fields.company} onChange={update('company')} />
+            </label>
+          </div>
 
-      <label className="inquiry-full">
-        Nachricht
-        <textarea rows="4" value={fields.message} onChange={update('message')} />
-      </label>
+          <div className="inquiry-products">
+            <span className="inquiry-label">Interessiert an</span>
+            <div className="inquiry-checkboxes">
+              {PRODUCTS.map((p) => (
+                <label key={p.slug} className="inquiry-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(p.name)}
+                    onChange={() => toggleProduct(p.name)}
+                  />
+                  {p.name}
+                </label>
+              ))}
+            </div>
+          </div>
 
-      <button type="submit" className="btn btn-primary" disabled={sending}>
-        {sending ? 'Wird gesendet…' : 'Anfrage senden'}
-      </button>
-    </form>
+          <label className="inquiry-full">
+            Nachricht
+            <textarea rows="4" value={fields.message} onChange={update('message')} />
+          </label>
+
+          <button type="submit" className="btn btn-primary" disabled={sending}>
+            {sending ? 'Wird gesendet…' : 'Anfrage senden'}
+          </button>
+        </form>
+      )}
+    </div>
   );
 }
