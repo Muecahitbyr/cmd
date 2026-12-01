@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { DETAILED_SERVICES, CONTACT } from '../data/content.js';
 import { useBookingModal } from '../context/BookingModalContext.jsx';
 import { getLenis } from '../lib/smoothScroll.js';
+import { sanitizePhone } from '../lib/phone.js';
+import DatePicker from './ui/DatePicker.jsx';
+import TimePicker from './ui/TimePicker.jsx';
 import '../styles/booking-modal.css';
 
 const EMPTY = { name: '', email: '', phone: '', service: '', date: '', time: '', message: '' };
@@ -39,6 +42,11 @@ export default function BookingModal() {
   if (!isOpen) return null;
 
   const update = (key) => (e) => setFields((f) => ({ ...f, [key]: e.target.value }));
+  const updateDate = (key) => (value) => setFields((f) => ({ ...f, [key]: value }));
+  const updatePhone = (e) => setFields((f) => ({ ...f, phone: sanitizePhone(e.target.value) }));
+
+  const canSubmit =
+    fields.name && fields.email && fields.phone && fields.service && fields.date && fields.time;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -128,9 +136,10 @@ export default function BookingModal() {
               <input
                 type="tel"
                 required
+                inputMode="tel"
                 placeholder="+49 123 456789"
                 value={fields.phone}
-                onChange={update('phone')}
+                onChange={updatePhone}
               />
             </label>
 
@@ -152,11 +161,11 @@ export default function BookingModal() {
             <div className="booking-row">
               <label>
                 <span className="booking-label-text">Wunschdatum <span>*</span></span>
-                <input type="date" required value={fields.date} onChange={update('date')} />
+                <DatePicker value={fields.date} onChange={updateDate('date')} />
               </label>
               <label>
                 <span className="booking-label-text">Uhrzeit <span>*</span></span>
-                <input type="time" required value={fields.time} onChange={update('time')} />
+                <TimePicker value={fields.time} onChange={updateDate('time')} />
               </label>
             </div>
 
@@ -174,7 +183,11 @@ export default function BookingModal() {
               </span>
             </label>
 
-            <button type="submit" className="btn btn-primary booking-submit" disabled={sending}>
+            <button
+              type="submit"
+              className="btn btn-primary booking-submit"
+              disabled={sending || !canSubmit}
+            >
               {sending ? 'Wird gesendet…' : 'Termin anfragen'} <i className="ri-send-plane-fill" />
             </button>
           </form>

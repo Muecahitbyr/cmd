@@ -142,7 +142,7 @@
   font-weight: 400;
   padding: 13px 16px;
   border-radius: 12px;
-  border: 1.5px solid var(--color-line);
+  border: 1.5px solid rgba(10, 12, 16, 0.16);
   background: var(--color-bg-soft);
   color: var(--color-ink);
   transition: border-color 0.3s ease, background 0.3s ease;

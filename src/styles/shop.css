@@ -272,7 +272,7 @@
   font-size: 0.95rem;
   padding: 13px 16px;
   border-radius: 12px;
-  border: 1px solid var(--color-line);
+  border: 1.5px solid rgba(10, 12, 16, 0.16);
   background: #fff;
   color: var(--color-ink);
   resize: vertical;
@@ -309,7 +309,7 @@
   gap: 8px;
   padding: 10px 16px;
   border-radius: 100px;
-  border: 1px solid var(--color-line);
+  border: 1.5px solid rgba(10, 12, 16, 0.16);
   background: #fff;
   font-size: 0.85rem;
   font-weight: 500;
@@ -331,10 +331,47 @@
   margin-top: 26px;
 }
 
-.inquiry-note {
-  margin-top: 16px;
-  font-size: 0.85rem;
-  color: var(--color-accent-dark);
+.inquiry-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 64px 40px;
+}
+
+.inquiry-success i {
+  font-size: 3.2rem;
+  color: var(--color-accent);
+  animation: inquiry-pop 0.5s var(--ease-out);
+}
+
+@keyframes inquiry-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.inquiry-success h4 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.inquiry-success p {
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.inquiry-success .btn {
+  margin-top: 8px;
 }
 
 @media (max-width: 900px) {

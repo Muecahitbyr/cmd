@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { PRODUCTS, CONTACT } from '../../data/content.js';
+import { sanitizePhone } from '../../lib/phone.js';
 
 const EMPTY = { firstName: '', lastName: '', email: '', phone: '', company: '', message: '' };
 
@@ -11,6 +12,7 @@ export default function InquiryForm() {
   const [sending, setSending] = useState(false);
 
   const update = (key) => (e) => setFields((f) => ({ ...f, [key]: e.target.value }));
+  const updatePhone = (e) => setFields((f) => ({ ...f, phone: sanitizePhone(e.target.value) }));
 
   const toggleProduct = (name) => {
     setSelected((s) => (s.includes(name) ? s.filter((p) => p !== name) : [...s, name]));
@@ -29,6 +31,8 @@ export default function InquiryForm() {
       if (!res.ok) throw new Error('Request failed');
       setSentVia('server');
       setSent(true);
+      setFields(EMPTY);
+      setSelected([]);
     } catch {
       const lines = [
         `Name: ${fields.firstName} ${fields.lastName}`,
@@ -47,10 +51,29 @@ export default function InquiryForm() {
       window.location.href = mailHref;
       setSentVia('mailto');
       setSent(true);
+      setFields(EMPTY);
+      setSelected([]);
     } finally {
       setSending(false);
     }
   };
+
+  if (sent) {
+    return (
+      <div className="inquiry-form reveal inquiry-success">
+        <i className="ri-checkbox-circle-fill" />
+        <h4>{sentVia === 'server' ? 'Anfrage erfolgreich gesendet' : 'Anfrage bereit zum Versand'}</h4>
+        <p>
+          {sentVia === 'server'
+            ? 'Ihre Anfrage wurde direkt an uns übermittelt. Wir melden uns zeitnah mit einem individuellen Angebot.'
+            : `Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage an ${CONTACT.email}.`}
+        </p>
+        <button type="button" className="btn btn-primary" onClick={() => setSent(false)}>
+          Neue Anfrage stellen
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form className="inquiry-form reveal" onSubmit={handleSubmit}>
@@ -69,7 +92,7 @@ export default function InquiryForm() {
         </label>
         <label>
           Telefon
-          <input type="tel" value={fields.phone} onChange={update('phone')} />
+          <input type="tel" inputMode="tel" value={fields.phone} onChange={updatePhone} />
         </label>
         <label className="inquiry-full">
           Firma
@@ -101,14 +124,6 @@ export default function InquiryForm() {
       <button type="submit" className="btn btn-primary" disabled={sending}>
         {sending ? 'Wird gesendet…' : 'Anfrage senden'}
       </button>
-
-      {sent && (
-        <p className="inquiry-note">
-          {sentVia === 'server'
-            ? 'Ihre Anfrage wurde erfolgreich an uns gesendet.'
-            : 'Ihr E-Mail-Programm öffnet sich mit der ausgefüllten Anfrage.'}
-        </p>
-      )}
     </form>
   );
 }
