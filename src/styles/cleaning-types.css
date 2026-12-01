@@ -11,16 +11,16 @@
 
 .type-card {
   background: #fff;
-  border: 1px solid rgba(10, 12, 16, 0.1);
+  border: 1px solid rgba(10, 12, 16, 0.12);
   border-radius: 20px;
   padding: 36px 28px;
-  box-shadow: 0 2px 6px -2px rgba(10, 12, 16, 0.08), 0 18px 36px -24px rgba(10, 12, 16, 0.3);
+  box-shadow: 0 2px 8px -2px rgba(10, 12, 16, 0.1), 0 22px 44px -24px rgba(10, 12, 16, 0.38);
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
 }
 
 .type-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 2px 6px -2px rgba(10, 12, 16, 0.1), 0 28px 52px -24px rgba(10, 12, 16, 0.35);
+  box-shadow: 0 2px 8px -2px rgba(10, 12, 16, 0.12), 0 32px 58px -24px rgba(10, 12, 16, 0.42);
 }
 
 .type-icon {
