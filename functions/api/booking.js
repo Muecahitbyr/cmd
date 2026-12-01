@@ -1,24 +1,4 @@
-async function sendBrevoMail(env, { to, replyTo, subject, text }) {
-  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      accept: 'application/json',
-      'api-key': env.BREVO_API_KEY,
-    },
-    body: JSON.stringify({
-      sender: { email: env.BREVO_SENDER, name: 'CMD Website' },
-      to: [{ email: to }],
-      replyTo: { email: replyTo },
-      subject,
-      textContent: text,
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(`Brevo API error ${res.status}: ${await res.text()}`);
-  }
-}
+import { sendMail } from '../_utils/mail.js';
 
 export async function onRequestPost({ request, env }) {
   const { name, email, phone, service, date, time, message } = await request.json().catch(() => ({}));
@@ -39,8 +19,8 @@ export async function onRequestPost({ request, env }) {
   ].filter(Boolean);
 
   try {
-    await sendBrevoMail(env, {
-      to: env.BREVO_RECEIVER,
+    await sendMail(env, {
+      to: env.EMAIL_RECEIVER,
       replyTo: email,
       subject: `Terminanfrage von ${name}`,
       text: lines.join('\n'),
