@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { scrollToTarget } from '../lib/smoothScroll.js';
 import { useBookingModal } from '../context/BookingModalContext.jsx';
 import '../styles/video-hero.css';
 
@@ -73,8 +72,7 @@ export default function VideoHero() {
         .to('.video-hero-clip', { scale: 1, duration: 2.4 }, '<')
         .to('.video-hero-eyebrow', { opacity: 1, y: 0, duration: 0.8 }, '-=1.6')
         .to('.video-hero-title', { opacity: 1, y: 0, duration: 1 }, '-=0.55')
-        .to('.video-hero-button', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
-        .to('.video-hero-cue', { opacity: 1, duration: 0.8 }, '-=0.4');
+        .to('.video-hero-button', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5');
 
       gsap.to(sectionRef.current, {
         scale: 0.92,
@@ -132,19 +130,6 @@ export default function VideoHero() {
           Jetzt anfragen
         </button>
       </div>
-
-      <button
-        type="button"
-        className="hero-scroll-cue video-hero-cue"
-        onClick={() => {
-          const el = sectionRef.current;
-          if (el) scrollToTarget(el.offsetTop + el.offsetHeight, 0);
-        }}
-        aria-label="Nach unten scrollen"
-      >
-        <span />
-        <i className="ri-arrow-down-s-line" />
-      </button>
     </section>
   );
 }
