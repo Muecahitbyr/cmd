@@ -14,12 +14,13 @@
   border: 1px solid var(--color-line);
   border-radius: 20px;
   padding: 36px 28px;
+  box-shadow: 0 12px 32px -22px rgba(10, 12, 16, 0.25);
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
 }
 
 .type-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 24px 48px -24px rgba(10, 12, 16, 0.18);
+  box-shadow: 0 24px 48px -24px rgba(10, 12, 16, 0.3);
 }
 
 .type-icon {
