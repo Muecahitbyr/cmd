@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .wrangler
+raw-footage
 
 # Editor directories and files
 .vscode/*

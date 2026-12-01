@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { img } from '../lib/images.js';
 import { scrollToTarget } from '../lib/smoothScroll.js';
 import { useBookingModal } from '../context/BookingModalContext.jsx';
 import '../styles/video-hero.css';
@@ -105,10 +104,11 @@ export default function VideoHero() {
           autoPlay
           playsInline
           webkit-playsinline="true"
-          preload="auto"
-          poster={img('baustelle1-poster.jpg')}
+          preload="metadata"
+          poster="/videos/poster.jpg"
         >
-          <source src="/videos/baustelle1.mp4" type="video/mp4" />
+          <source src="/videos/video_web_1080p.webm" type="video/webm" />
+          <source src="/videos/video_web_1080p.mp4" type="video/mp4" />
         </video>
       </div>
 
