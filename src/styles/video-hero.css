@@ -65,8 +65,17 @@
   margin-top: 12px;
   opacity: 0;
   transform: translateY(24px);
-  font-size: 1rem;
-  padding: 16px 34px;
+  font-size: 0.85rem;
+  padding: 11px 24px;
+  background: rgba(91, 145, 255, 0.22);
+  color: #fff;
+  border: 1px solid rgba(91, 145, 255, 0.55);
+  backdrop-filter: blur(6px);
+  box-shadow: none;
+}
+
+.video-hero-button:hover {
+  background: rgba(91, 145, 255, 0.32);
 }
 
 .video-hero-cue {

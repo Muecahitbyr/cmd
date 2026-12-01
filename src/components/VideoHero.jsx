@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { img } from '../lib/images.js';
 import { scrollToTarget } from '../lib/smoothScroll.js';
+import { useBookingModal } from '../context/BookingModalContext.jsx';
 import '../styles/video-hero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +12,7 @@ export default function VideoHero() {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const [needsPlayButton, setNeedsPlayButton] = useState(false);
+  const { openBooking } = useBookingModal();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -127,9 +128,9 @@ export default function VideoHero() {
       <div className="video-hero-content container">
         <span className="video-hero-eyebrow eyebrow">CMD Industrielle Reinigung</span>
         <h2 className="video-hero-title">Echte Einsätze. Echte Ergebnisse.</h2>
-        <Link to="/shop#anfrage" className="btn btn-primary video-hero-button">
+        <button type="button" className="btn btn-primary video-hero-button" onClick={() => openBooking()}>
           Jetzt anfragen
-        </Link>
+        </button>
       </div>
 
       <button
