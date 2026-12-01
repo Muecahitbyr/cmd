@@ -60,7 +60,7 @@ export default function InquiryForm() {
 
   if (sent) {
     return (
-      <div className="inquiry-form reveal inquiry-success">
+      <div className="inquiry-form inquiry-success">
         <i className="ri-checkbox-circle-fill" />
         <h4>{sentVia === 'server' ? 'Anfrage erfolgreich gesendet' : 'Anfrage bereit zum Versand'}</h4>
         <p>
