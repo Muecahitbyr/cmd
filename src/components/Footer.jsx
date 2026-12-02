@@ -84,6 +84,7 @@ export default function Footer() {
           >
             Cookie-Einstellungen
           </button>
+          <a href="https://www.bayar-solutions.de/webseiten-kaufbeuren">Webdesign: Bayar Solutions</a>
         </div>
       </div>
     </footer>
