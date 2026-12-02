@@ -96,7 +96,8 @@ export default function Impressum() {
         <p className="legal-footnote">
           © 2026 CMD Industrielle Reinigung. Alle Rechte vorbehalten.
           <br />
-          Website erstellt von BAYAR-SOLUTIONS.
+          Umsetzung der Webseite:{' '}
+          <a href="https://www.bayar-solutions.de/webseiten-kaufbeuren">Bayar Solutions, Kaufbeuren</a>
         </p>
       </div>
     </main>
