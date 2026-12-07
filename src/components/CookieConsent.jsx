@@ -44,7 +44,9 @@ export default function CookieConsent() {
           <h3>Diese Website verwendet Cookies</h3>
           <p>
             Wir nutzen Cookies von Google Ads, um die Wirksamkeit unserer Werbung zu messen. Mit
-            „Akzeptieren" stimmen Sie dieser Verarbeitung zu. Mehr dazu in unserer{' '}
+            „Akzeptieren" stimmen Sie dieser Verarbeitung zu. Schriften (Google Fonts) sind bei
+            uns lokal eingebunden und laden unabhängig von Ihrer Cookie-Wahl, ohne Verbindung zu
+            Google-Servern. Mehr dazu in unserer{' '}
             <a href="/datenschutz">Datenschutzerklärung</a>.
           </p>
           <div className="cookie-consent-actions">

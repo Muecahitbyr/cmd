@@ -60,7 +60,7 @@ export default function Datenschutz() {
             Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:
             <br />
             <br />
-            CMD Industriell Gebäudereinigung
+            CMD Industrielle Reinigung
             <br />
             Mücahit Dogru
             <br />
@@ -83,7 +83,60 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>3. Speicherdauer</h2>
+          <h2>3. Hosting</h2>
+          <p>
+            Diese Website wird bei Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA,
+            gehostet. Cloudflare verarbeitet dabei technisch notwendige Verbindungsdaten (z. B.
+            IP-Adresse, Zeitpunkt des Zugriffs), um die Website bereitzustellen und abzusichern.
+            Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
+            Interesse an einer sicheren und zuverlässigen Bereitstellung unseres Angebots). Mit
+            Cloudflare besteht ein Vertrag zur Auftragsverarbeitung.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Google Fonts (lokal eingebunden)</h2>
+          <p>
+            Diese Website nutzt zur einheitlichen Darstellung von Schriftarten die Schriftarten
+            Montserrat und Plus Jakarta Sans aus dem Google-Fonts-Katalog. Die Schriftdateien sind
+            lokal eingebunden und werden direkt von unserem Server bzw. unserem Hosting-Anbieter
+            ausgeliefert. Es findet dabei keine Verbindung zu Servern von Google statt, und es
+            werden keine Daten an Google übertragen.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Kontaktformulare und Terminanfragen</h2>
+          <p>
+            Wenn Sie uns über das Terminbuchungs- oder Produktanfrage-Formular kontaktieren,
+            verarbeiten wir die von Ihnen eingegebenen Daten (z. B. Name, E-Mail-Adresse,
+            Telefonnummer, Nachricht) zur Bearbeitung Ihrer Anfrage. Die Übermittlung erfolgt
+            technisch über eine Funktion unseres Hosting-Anbieters Cloudflare an den
+            E-Mail-Versanddienst Resend, der die Anfrage per E-Mail an uns weiterleitet. Eine
+            dauerhafte Speicherung der Formulardaten in einer eigenen Datenbank erfolgt nicht; die
+            Daten werden ausschließlich per E-Mail zugestellt. Rechtsgrundlage ist Art. 6 Abs. 1
+            lit. b DSGVO (Vertragserfüllung bzw. vorvertragliche Anfrage) bzw. Art. 6 Abs. 1 lit. f
+            DSGVO.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Google Ads (Conversion-Tracking)</h2>
+          <p>
+            Diese Website nutzt Google Ads zur Erfolgsmessung unserer Werbeanzeigen
+            (Conversion-Tracking, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
+            Irland). Die zugehörige Technik (Google Tag) wird beim Laden der Seite technisch
+            eingebunden, verarbeitet jedoch standardmäßig keine personenbezogenen Daten und setzt
+            keine Cookies (Google Consent Mode: „denied"), solange Sie dem nicht ausdrücklich über
+            unseren Cookie-Banner zugestimmt haben. Erst mit Ihrer Einwilligung („Akzeptieren")
+            werden Cookies gesetzt und Daten an Google übermittelt. Rechtsgrundlage ist in diesem
+            Fall Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über den Link
+            „Cookie-Einstellungen" im Footer widerrufen.
+          </p>
+        </section>
+
+        <section>
+          <h2>7. Speicherdauer</h2>
           <p>
             Ihre personenbezogenen Daten verbleiben bei uns, bis der Zweck für die Datenverarbeitung
             entfällt. Wenn Sie ein berechtigtes Löschersuchen geltend machen oder eine Einwilligung
@@ -93,7 +146,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>4. Allgemeine Hinweise zu den Rechtsgrundlagen</h2>
+          <h2>8. Allgemeine Hinweise zu den Rechtsgrundlagen</h2>
           <p>
             Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir Ihre
             personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO. Bei der Erfüllung
@@ -106,7 +159,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>5. Widerruf Ihrer Einwilligung zur Datenverarbeitung</h2>
+          <h2>9. Widerruf Ihrer Einwilligung zur Datenverarbeitung</h2>
           <p>
             Viele Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich.
             Sie können eine bereits erteilte Einwilligung jederzeit widerrufen. Die Rechtmäßigkeit der
@@ -115,7 +168,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>6. Beschwerderecht bei der zuständigen Aufsichtsbehörde</h2>
+          <h2>10. Beschwerderecht bei der zuständigen Aufsichtsbehörde</h2>
           <p>
             Im Falle von Verstößen gegen die DSGVO steht den Betroffenen ein Beschwerderecht bei einer
             Aufsichtsbehörde zu, insbesondere in dem Mitgliedstaat ihres gewöhnlichen Aufenthalts,
@@ -125,7 +178,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>7. Recht auf Datenübertragbarkeit</h2>
+          <h2>11. Recht auf Datenübertragbarkeit</h2>
           <p>
             Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erfüllung
             eines Vertrags automatisiert verarbeiten, an sich oder an einen Dritten in einem gängigen,
@@ -136,7 +189,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>8. Auskunft, Löschung und Berichtigung</h2>
+          <h2>12. Auskunft, Löschung und Berichtigung</h2>
           <p>
             Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf
             unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft
@@ -147,7 +200,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>9. Recht auf Einschränkung der Verarbeitung</h2>
+          <h2>13. Recht auf Einschränkung der Verarbeitung</h2>
           <p>
             Sie haben das Recht, die Einschränkung der Verarbeitung Ihrer personenbezogenen Daten zu
             verlangen, etwa wenn Sie die Richtigkeit der Daten bestreiten, die Verarbeitung
@@ -158,7 +211,7 @@ export default function Datenschutz() {
         </section>
 
         <section>
-          <h2>10. SSL- bzw. TLS-Verschlüsselung</h2>
+          <h2>14. SSL- bzw. TLS-Verschlüsselung</h2>
           <p>
             Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher
             Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie
@@ -167,7 +220,7 @@ export default function Datenschutz() {
           </p>
         </section>
 
-        <p className="legal-footnote">© 2026 CMD Industriell Gebäudereinigung. Alle Rechte vorbehalten.</p>
+        <p className="legal-footnote">© 2026 CMD Industrielle Reinigung. Alle Rechte vorbehalten.</p>
       </div>
     </main>
   );
