@@ -26,7 +26,7 @@ export default function Datenschutz() {
           <h3>Wer ist verantwortlich für die Datenerfassung auf dieser Website?</h3>
           <p>
             Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen
-            Kontaktdaten finden Sie im Abschnitt „Hinweis zur verantwortlichen Stelle" in dieser
+            Kontaktdaten finden Sie im Abschnitt „Hinweis zur verantwortlichen Stelle“ in dieser
             Datenschutzerklärung.
           </p>
 
@@ -127,11 +127,11 @@ export default function Datenschutz() {
             (Conversion-Tracking, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4,
             Irland). Die zugehörige Technik (Google Tag) wird beim Laden der Seite technisch
             eingebunden, verarbeitet jedoch standardmäßig keine personenbezogenen Daten und setzt
-            keine Cookies (Google Consent Mode: „denied"), solange Sie dem nicht ausdrücklich über
-            unseren Cookie-Banner zugestimmt haben. Erst mit Ihrer Einwilligung („Akzeptieren")
+            keine Cookies (Google Consent Mode: „denied“), solange Sie dem nicht ausdrücklich über
+            unseren Cookie-Banner zugestimmt haben. Erst mit Ihrer Einwilligung („Akzeptieren“)
             werden Cookies gesetzt und Daten an Google übermittelt. Rechtsgrundlage ist in diesem
             Fall Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit über den Link
-            „Cookie-Einstellungen" im Footer widerrufen.
+            „Cookie-Einstellungen“ im Footer widerrufen.
           </p>
         </section>
 
@@ -215,7 +215,7 @@ export default function Datenschutz() {
           <p>
             Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher
             Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie
-            daran, dass die Adresszeile des Browsers von „http://" auf „https://" wechselt und an dem
+            daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem
             Schloss-Symbol in Ihrer Browserzeile.
           </p>
         </section>
