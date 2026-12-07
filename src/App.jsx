@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import Shop from './pages/Shop.jsx';
 import Impressum from './pages/Impressum.jsx';
 import Datenschutz from './pages/Datenschutz.jsx';
+import NotFound from './pages/NotFound.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import CookieConsent from './components/CookieConsent.jsx';
 import { BookingModalProvider } from './context/BookingModalContext.jsx';
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="/shop" element={<Shop />} />
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
       <BookingModal />
